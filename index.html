@@ -28,9 +28,7 @@
       line-height: 1.55;
     }
     a { color: var(--navy); }
-    .skip {
-      position: absolute; left: -999px;
-    }
+    .skip { position: absolute; left: -999px; }
     .skip:focus { left: 8px; top: 8px; background: var(--amber); padding: 6px 10px; z-index: 20; }
     .topbar {
       position: sticky; top: 0; z-index: 10;
@@ -74,20 +72,8 @@
       color: #fff;
       padding: 3rem 0 2.5rem;
     }
-    .kicker {
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-size: 0.72rem;
-      color: var(--amber);
-      margin: 0 0 0.7rem;
-    }
-    h1 {
-      font-size: clamp(1.7rem, 4.2vw, 2.85rem);
-      line-height: 1.12;
-      margin: 0 0 0.85rem;
-      letter-spacing: -0.03em;
-      max-width: 18ch;
-    }
+    .kicker { letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.72rem; color: var(--amber); margin: 0 0 0.7rem; }
+    h1 { font-size: clamp(1.7rem, 4.2vw, 2.85rem); line-height: 1.12; margin: 0 0 0.85rem; letter-spacing: -0.03em; max-width: 18ch; }
     .badge {
       display: inline-block;
       background: rgba(224, 161, 6, 0.15);
@@ -98,20 +84,9 @@
       font-size: 0.82rem;
       margin: 0 0 1rem;
     }
-    .slogan {
-      font-size: 1.12rem;
-      color: #e8eef7;
-      margin: 0 0 1.2rem;
-      max-width: 36rem;
-    }
-    .hero-grid {
-      display: grid;
-      gap: 2rem;
-      align-items: center;
-    }
-    @media (min-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr 1.1fr; }
-    }
+    .slogan { font-size: 1.12rem; color: #e8eef7; margin: 0 0 1.2rem; max-width: 36rem; }
+    .hero-grid { display: grid; gap: 2rem; align-items: center; }
+    @media (min-width: 860px) { .hero-grid { grid-template-columns: 1fr 1.1fr; } }
     @media (max-width: 859px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .hero-grid > div { order: 1; }
@@ -130,49 +105,20 @@
       padding: 0;
       box-shadow: 0 20px 40px rgba(11, 31, 58, 0.25);
     }
-    .poster-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
+    .poster-frame img { width: 100%; height: auto; display: block; cursor: pointer; transition: transform 0.2s; }
     .poster-frame img:hover { transform: scale(1.01); }
     .placeholder { padding: 2rem 1.2rem; color: #d5deea; }
     .placeholder strong { color: var(--amber); }
-    .hero-text {
-      padding: 1rem;
-    }
+    .hero-text { padding: 1rem; }
     main { padding: 1.5rem 0 3rem; }
     .page { display: none; }
     .page.active { display: block; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.35rem 1.4rem 1.5rem;
-      margin: 0 0 1.1rem;
-      box-shadow: 0 8px 24px rgba(11, 31, 58, 0.05);
-    }
-    h2 {
-      margin: 0 0 0.75rem;
-      color: var(--navy);
-      font-size: 1.4rem;
-      border-left: 4px solid var(--amber);
-      padding-left: 0.65rem;
-    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.35rem 1.4rem 1.5rem; margin: 0 0 1.1rem; box-shadow: 0 8px 24px rgba(11, 31, 58, 0.05); }
+    h2 { margin: 0 0 0.75rem; color: var(--navy); font-size: 1.4rem; border-left: 4px solid var(--amber); padding-left: 0.65rem; }
     h3 { color: var(--navy); margin: 0 0 0.45rem; font-size: 1.05rem; }
     .grid { display: grid; gap: 1rem; }
-    @media (min-width: 800px) {
-      .three { grid-template-columns: repeat(3, 1fr); }
-      .two { grid-template-columns: 1fr 1fr; }
-    }
-    .brief {
-      background: var(--paper);
-      border-top: 4px solid var(--amber);
-      border-radius: 8px;
-      padding: 1rem 1.05rem 1.1rem;
-    }
+    @media (min-width: 800px) { .three { grid-template-columns: repeat(3, 1fr); } .two { grid-template-columns: 1fr 1fr; } }
+    .brief { background: var(--paper); border-top: 4px solid var(--amber); border-radius: 8px; padding: 1rem 1.05rem 1.1rem; }
     .brief .num {
       display: inline-block;
       background: var(--navy);
@@ -185,101 +131,28 @@
       margin-bottom: 0.5rem;
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td {
-      text-align: left;
-      padding: 0.5rem 0.55rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
+    th, td { text-align: left; padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: var(--navy); color: #fff; }
-    code {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.86em;
-      background: #eef2f7;
-      padding: 0.05em 0.3em;
-      border-radius: 3px;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.5rem 0.9rem;
-      border-radius: 4px;
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-    }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.86em; background: #eef2f7; padding: 0.05em 0.3em; border-radius: 3px; }
+    .btn { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; padding: 0.5rem 0.9rem; border-radius: 4px; border: 0; cursor: pointer; font: inherit; }
     .btn.gold { background: var(--amber); color: var(--navy); font-weight: 700; }
     .btn.gold:hover { background: var(--gold); }
-    .hero .btn.gold {
-      background: var(--amber);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 0.65rem 1.3rem;
-    }
+    .hero .btn.gold { background: var(--amber); color: var(--navy); font-weight: 700; font-size: 1.05rem; padding: 0.65rem 1.3rem; }
     audio, video { width: 100%; margin: 0.4rem 0 0.7rem; }
     video { background: #081526; border-radius: 8px; max-height: 520px; }
-    .accordion {
-      display: none;
-      white-space: pre-wrap;
-      background: var(--paper);
-      padding: 0.9rem 1rem;
-      border-left: 4px solid var(--amber);
-      margin: 0.7rem 0 0;
-    }
+    .accordion { display: none; white-space: pre-wrap; background: var(--paper); padding: 0.9rem 1rem; border-left: 4px solid var(--amber); margin: 0.7rem 0 0; }
     .accordion.open { display: block; }
     .note { color: var(--muted); font-size: 0.9rem; }
-    .callout {
-      background: #fff8e6;
-      border: 1px solid #efd48a;
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-    footer {
-      background: var(--navy);
-      color: #d5deea;
-      padding: 1.5rem 0 2rem;
-      font-size: 0.9rem;
-    }
+    .callout { background: #fff8e6; border: 1px solid #efd48a; border-radius: 8px; padding: 0.85rem 1rem; }
+    footer { background: var(--navy); color: #d5deea; padding: 1.5rem 0 2rem; font-size: 0.9rem; }
     footer a { color: var(--amber); }
     ol.check { margin: 0.4rem 0 0 1.1rem; padding: 0; }
     ol.check li { margin: 0 0 0.35rem; }
     /* Lightbox modal */
-    .lightbox {
-      display: none;
-      position: fixed;
-      z-index: 999;
-      left: 0; top: 0;
-      width: 100%; height: 100%;
-      background: rgba(11, 31, 58, 0.95);
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
+    .lightbox { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(11, 31, 58, 0.95); align-items: center; justify-content: center; padding: 2rem; }
     .lightbox.active { display: flex; }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border-radius: 8px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-      border: 2px solid var(--amber);
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 20px; right: 20px;
-      background: #fff;
-      color: var(--navy);
-      border: none;
-      border-radius: 50%;
-      width: 44px; height: 44px;
-      font-size: 28px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; box-shadow: 0 25px 60px rgba(0,0,0,0.6); border: 2px solid var(--amber); }
+    .lightbox-close { position: absolute; top: 20px; right: 20px; background: #fff; color: var(--navy); border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .lightbox-close:hover { background: var(--amber); color: #fff; }
   </style>
 </head>
@@ -307,12 +180,7 @@
         <a class="btn gold" href="#threat" data-page="threat">Read the threat brief</a>
       </div>
       <div class="poster-frame">
-        <img
-          id="hero-poster"
-          src="./media/Multimedia Final Project Poster.jpeg"
-          alt="If It Looks Phishy, Don't Click It campaign poster — phishing awareness for procurement, finance, and admin staff"
-          loading="eager"
-        />
+        <img id="hero-poster" src="./media/poster.jpeg" alt="If It Looks Phishy, Don't Click It campaign poster — phishing awareness for procurement, finance, and admin staff" loading="eager" />
       </div>
     </div>
   </section>
@@ -329,18 +197,9 @@
         <h2>Home</h2>
         <p>A single-campaign Google Sites hub for staff who open RFPs, invoices, and vendor PDFs every day. If a document asks you to sign in, pay, or "enable content", stop. Check the real address. Confirm out-of-band. Report from the mail client.</p>
         <div class="grid three">
-          <div class="brief">
-            <h3>Who it's for</h3>
-            <p>Procurement, Finance, and Admin teams handling vendor documents and payment packs.</p>
-          </div>
-          <div class="brief">
-            <h3>What you will see</h3>
-            <p>Poster, 25–30s radio, 30–60s video, and a three-step verification checklist.</p>
-          </div>
-          <div class="brief">
-            <h3>What this is not</h3>
-            <p>Not a lure kit, OAuth demo, credential form, or live command-and-control page.</p>
-          </div>
+          <div class="brief"><h3>Who it's for</h3><p>Procurement, Finance, and Admin teams handling vendor documents and payment packs.</p></div>
+          <div class="brief"><h3>What you will see</h3><p>Poster, 25–30s radio, 30–60s video, and a three-step verification checklist.</p></div>
+          <div class="brief"><h3>What this is not</h3><p>Not a lure kit, OAuth demo, credential form, or live command-and-control page.</p></div>
         </div>
       </div>
     </article>
@@ -350,25 +209,9 @@
         <h2>Executive Threat Brief</h2>
         <p class="note">Summarised from TP SOC reporting for awareness only. Staff-facing. No exploit steps, payloads, or live indicators.</p>
         <div class="grid three">
-          <div class="brief">
-            <span class="num">SOC A</span>
-            <h3>Trusted-sender RFP lures</h3>
-            <p>Messages that look like a known buyer or vendor RFP can push a "review / sign-in" button. The goal is a <strong>fake sign-in popup</strong> that copies familiar branding. Staff should never enter work credentials from a document or unexpected prompt.</p>
-          </div>
-          <div class="brief">
-            <span class="num">SOC B</span>
-            <h3>HTML smuggling &amp; CAPTCHA cloaking</h3>
-            <p>Some lures hide behind an HTML file or a CAPTCHA / Turnstile gate so a static mailbox scan sees little. Treat unexpected HTML attachments and "prove you are human" pages on vendor mail as a stop condition — close, do not complete the puzzle to "see the file".</p>
-          </div>
-          <div class="brief">
-            <span class="num">SOC C</span>
-            <h3>3-step verification</h3>
-            <ol class="check">
-              <li><strong>Check the real URL</strong> — hover / long-press; read the actual domain, not the display name.</li>
-              <li><strong>Confirm out-of-band</strong> — call or message a number already in the vendor record, not in the email.</li>
-              <li><strong>Report via the mail client</strong> — use Report phishing / Report message. Do not forward widely.</li>
-            </ol>
-          </div>
+          <div class="brief"><span class="num">SOC A</span><h3>Trusted-sender RFP lures</h3><p>Messages that look like a known buyer or vendor RFP can push a "review / sign-in" button. The goal is a <strong>fake sign-in popup</strong> that copies familiar branding. Staff should never enter work credentials from a document or unexpected prompt.</p></div>
+          <div class="brief"><span class="num">SOC B</span><h3>HTML smuggling &amp; CAPTCHA cloaking</h3><p>Some lures hide behind an HTML file or a CAPTCHA / Turnstile gate so a static mailbox scan sees little. Treat unexpected HTML attachments and "prove you are human" pages on vendor mail as a stop condition — close, do not complete the puzzle to "see the file".</p></div>
+          <div class="brief"><span class="num">SOC C</span><h3>3-step verification</h3><ol class="check"><li><strong>Check the real URL</strong> — hover / long-press; read the actual domain, not the display name.</li><li><strong>Confirm out-of-band</strong> — call or message a number already in the vendor record, not in the email.</li><li><strong>Report via the mail client</strong> — use Report phishing / Report message. Do not forward widely.</li></ol></div>
         </div>
       </div>
     </article>
@@ -399,15 +242,11 @@ BAXU1133 Multimedia System.</div>
     <article class="page" id="report" data-page-panel="report">
       <div class="card">
         <h2>Deliverables &amp; group info</h2>
-        <p>
-          <a class="btn gold" href="./BAXU1133_Phishing_Awareness_Report.pdf">View project report PDF</a>
-        </p>
+        <p><a class="btn gold" href="./BAXU1133_Phishing_Awareness_Report.pdf">View project report PDF</a></p>
         <p class="note">Google Drive: Upload PDF, MP3/WAV, and MP4 to Drive → Share → Anyone with the link → Viewer. Replace placeholder links above.</p>
         <h3>Four-member group</h3>
         <table>
-          <thead>
-            <tr><th>Name</th><th>ID</th><th>Role</th><th>Deliverable</th></tr>
-          </thead>
+          <thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Deliverable</th></tr></thead>
           <tbody>
             <tr><td>Member A</td><td></td><td>Campaign lead</td><td>Copy, persona, radio script</td></tr>
             <tr><td>Member B</td><td></td><td>Design</td><td>Poster, visual system</td></tr>
@@ -437,66 +276,32 @@ BAXU1133 Multimedia System.</div>
     </div>
   </footer>
   <script>
-    // Page navigation
     const pages = document.querySelectorAll("[data-page-panel]");
     const links = document.querySelectorAll("[data-page]");
     const hero = document.getElementById("home-hero");
     function show(id) {
-      pages.forEach(function (p) {
-        const on = p.getAttribute("data-page-panel") === id;
-        p.classList.toggle("active", on);
-      });
-      links.forEach(function (a) {
-        const on = a.getAttribute("data-page") === id;
-        if (on) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-      });
+      pages.forEach(function (p) { const on = p.getAttribute("data-page-panel") === id; p.classList.toggle("active", on); });
+      links.forEach(function (a) { const on = a.getAttribute("data-page") === id; if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
       hero.style.display = id === "home" ? "" : "none";
     }
-    links.forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        show(a.getAttribute("data-page"));
-        window.scrollTo(0, 0);
-      });
-    });
+    links.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); show(a.getAttribute("data-page")); window.scrollTo(0, 0); }); });
     const hash = (location.hash || "#home").slice(1);
     if (["home", "threat", "media", "report"].indexOf(hash) !== -1) show(hash);
 
-    // Transcript toggle
     const btn = document.getElementById("toggle-transcript");
     const panel = document.getElementById("radio-transcript");
-    btn.addEventListener("click", function () {
-      const open = panel.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "Hide transcript" : "Show transcript";
-    });
+    btn.addEventListener("click", function () { const open = panel.classList.toggle("open"); btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.textContent = open ? "Hide transcript" : "Show transcript"; });
 
-    // Lightbox modal
     const poster = document.getElementById("hero-poster");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const closeBtn = document.querySelector(".lightbox-close");
-
-    function openLightbox() {
-      lightboxImg.src = poster.src;
-      lightbox.classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-    function closeLightbox() {
-      lightbox.classList.remove("active");
-      document.body.style.overflow = "";
-      lightboxImg.src = "";
-    }
-
+    function openLightbox() { lightboxImg.src = poster.src; lightbox.classList.add("active"); document.body.style.overflow = "hidden"; }
+    function closeLightbox() { lightbox.classList.remove("active"); document.body.style.overflow = ""; lightboxImg.src = ""; }
     poster.addEventListener("click", openLightbox);
     closeBtn.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && lightbox.classList.contains("active")) closeLightbox();
-    });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape" && lightbox.classList.contains("active")) closeLightbox(); });
   </script>
 </body>
 </html>
