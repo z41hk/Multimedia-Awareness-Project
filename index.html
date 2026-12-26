@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>If It Looks Phishy, Don't Click It | BAXU1133</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --slate: #1a2740;
+      --slate-2: #24344f;
+      --amber: #e0a106;
+      --gold: #f0c14b;
+      --paper: #f4f1e8;
+      --card: #ffffff;
+      --ink: #1c2330;
+      --muted: #5c6b7a;
+      --line: #d7dde5;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: var(--navy); }
+    .skip {
+      position: absolute; left: -999px;
+    }
+    .skip:focus { left: 8px; top: 8px; background: var(--amber); padding: 6px 10px; z-index: 20; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--navy);
+      border-bottom: 4px solid var(--amber);
+    }
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1.2rem;
+      min-height: 58px;
+    }
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+    .brand span { color: var(--amber); }
+    nav { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+    nav a {
+      color: #e8eef7;
+      text-decoration: none;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.92rem;
+      border-radius: 4px;
+    }
+    nav a:hover, nav a[aria-current="page"] {
+      background: var(--slate-2);
+      color: var(--gold);
+    }
+    .wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+    .hero {
+      background: linear-gradient(165deg, var(--navy) 0%, var(--slate) 62%, #152238 100%);
+      color: #fff;
+      padding: 2.4rem 0 2.2rem;
+    }
+    .kicker {
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--amber);
+      margin: 0 0 0.7rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 4.2vw, 2.85rem);
+      line-height: 1.12;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(224, 161, 6, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--amber);
+      border-radius: 999px;
+      padding: 0.28rem 0.8rem;
+      font-size: 0.82rem;
+      margin: 0 0 1rem;
+    }
+    .slogan {
+      font-size: 1.12rem;
+      color: #e8eef7;
+      margin: 0 0 1.2rem;
+      max-width: 36rem;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr 1.05fr; }
+    }
+    .poster-frame {
+      background: #081526;
+      border: 1px solid #2c3f5c;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0;
+    }
+    .poster-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .placeholder { padding: 2rem 1.2rem; color: #d5deea; }
+    .placeholder strong { color: var(--amber); }
+    main { padding: 1.5rem 0 3rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem 1.4rem 1.5rem;
+      margin: 0 0 1.1rem;
+      box-shadow: 0 8px 24px rgba(11, 31, 58, 0.05);
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      color: var(--navy);
+      font-size: 1.4rem;
+      border-left: 4px solid var(--amber);
+      padding-left: 0.65rem;
+    }
+    h3 { color: var(--navy); margin: 0 0 0.45rem; font-size: 1.05rem; }
+    .grid { display: grid; gap: 1rem; }
+    @media (min-width: 800px) {
+      .three { grid-template-columns: repeat(3, 1fr); }
+      .two { grid-template-columns: 1fr 1fr; }
+    }
+    .brief {
+      background: var(--paper);
+      border-top: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.05rem 1.1rem;
+    }
+    .brief .num {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      text-align: left;
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: #fff; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86em;
+      background: #eef2f7;
+      padding: 0.05em 0.3em;
+      border-radius: 3px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+    .btn.gold { background: var(--amber); color: var(--navy); font-weight: 700; }
+    audio, video { width: 100%; margin: 0.4rem 0 0.7rem; }
+    video { background: #081526; border-radius: 8px; max-height: 520px; }
+    .accordion {
+      display: none;
+      white-space: pre-wrap;
+      background: var(--paper);
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--amber);
+      margin: 0.7rem 0 0;
+    }
+    .accordion.open { display: block; }
+    .note { color: var(--muted); font-size: 0.9rem; }
+    .callout {
+      background: #fff8e6;
+      border: 1px solid #efd48a;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    footer {
+      background: var(--navy);
+      color: #d5deea;
+      padding: 1.5rem 0 2rem;
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--amber); }
+    ol.check { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+    ol.check li { margin: 0 0 0.35rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#home">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" data-page="home">BAXU1133 <span>Multimedia System</span></a>
+      <nav aria-label="Primary">
+        <a href="#home" data-page="home" aria-current="page">Home</a>
+        <a href="#threat" data-page="threat">Threat Brief</a>
+        <a href="#media" data-page="media">Media Gallery</a>
+        <a href="#report" data-page="report">Report &amp; Team</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="hero" id="home-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">BAXU1133 · Multimedia System · Awareness campaign</p>
+        <span class="badge">Audience: Corporate Procurement, Finance &amp; Admin Staff</span>
+        <h1>If It Looks Phishy, Don't Click It</h1>
+        <p class="slogan"><strong>Don't get reeled in — Always check before click.</strong> High-level document-lure phishing awareness. No live links. No login pages.</p>
+        <a class="btn gold" href="#threat" data-page="threat">Read the threat brief</a>
+      </div>
+      <div class="poster-frame">
+        <img
+          src="./poster.jpeg"
+          alt="Campaign poster: If It Looks Phishy, Don't Click It — high-level document-lure phishing awareness"
+          onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+            <div class="placeholder" style="display:none">
+              <p class="kicker">Audio placeholder</p>
+              <p>Upload <strong>radio.mp3</strong> or <strong>radio.wav</strong> to Google Drive, set sharing to "Anyone with the link → Viewer", then insert the Drive link here.</p>
+            </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <article class="page active" id="home" data-page-panel="home">
+      <div class="card">
+        <h2>Home</h2>
+        <p>A single-campaign Google Sites hub for staff who open RFPs, invoices, and vendor PDFs every day. If a document asks you to sign in, pay, or “enable content”, stop. Check the real address. Confirm out-of-band. Report from the mail client.</p>
+        <div class="grid three">
+          <div class="brief">
+            <h3>Who it’s for</h3>
+            <p>Procurement, Finance, and Admin teams handling vendor documents and payment packs.</p>
+          </div>
+          <div class="brief">
+            <h3>What you will see</h3>
+            <p>Poster, 25–30s radio, 30–60s video, and a three-step verification checklist.</p>
+          </div>
+          <div class="brief">
+            <h3>What this is not</h3>
+            <p>Not a lure kit, OAuth demo, credential form, or live command-and-control page.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="page" id="threat" data-page-panel="threat">
+      <div class="card">
+        <h2>Executive Threat Brief</h2>
+        <p class="note">Summarised from TP SOC reporting for awareness only. Staff-facing. No exploit steps, payloads, or live indicators.</p>
+        <div class="grid three">
+          <div class="brief">
+            <span class="num">SOC A</span>
+            <h3>Trusted-sender RFP lures</h3>
+            <p>Messages that look like a known buyer or vendor RFP can push a “review / sign-in” button. The goal is a <strong>fake sign-in popup</strong> that copies familiar branding. Staff should never enter work credentials from a document or unexpected prompt.</p>
+          </div>
+          <div class="brief">
+            <span class="num">SOC B</span>
+            <h3>HTML smuggling &amp; CAPTCHA cloaking</h3>
+            <p>Some lures hide behind an HTML file or a CAPTCHA / Turnstile gate so a static mailbox scan sees little. Treat unexpected HTML attachments and “prove you are human” pages on vendor mail as a stop condition — close, do not complete the puzzle to “see the file”.</p>
+          </div>
+          <div class="brief">
+            <span class="num">SOC C</span>
+            <h3>3-step verification</h3>
+            <ol class="check">
+              <li><strong>Check the real URL</strong> — hover / long-press; read the actual domain, not the display name.</li>
+              <li><strong>Confirm out-of-band</strong> — call or message a number already in the vendor record, not in the email.</li>
+              <li><strong>Report via the mail client</strong> — use Report phishing / Report message. Do not forward widely.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="page" id="media" data-page-panel="media">
+      <div class="card">
+        <h2>Campaign Media</h2>
+        <div class="grid two">
+          <div>
+            <h3>Radio advertisement · 25–30s</h3>
+            <!-- Audio: Upload to Drive → Share → Anyone with the link → Viewer -->
+              <!-- Drive embed required: Upload radio.mp3 to Drive → Share → Anyone with link → Viewer -->
+            </audio>
+            <button class="btn" type="button" id="toggle-transcript" aria-expanded="false" aria-controls="radio-transcript">Show transcript</button>
+            <div class="accordion" id="radio-transcript">If a vendor RFP, invoice, or HTML attachment asks you to sign in or pay — pause. Check the real web address. Call a number you already have. Then tap Report in your mail app. Procurement, Finance, Admin: if it looks phishy, don't click it.
+
+BAXU1133 Multimedia System.</div>
+          </div>
+          <div>
+            <h3>AI awareness video · 30–60s</h3>
+            <!-- Video: Upload to Drive → Share → Anyone with the link → Viewer -->
+            <video controls poster="./poster.jpeg">
+              <source src="awareness_video.mp4" type="video/mp4" />
+            </video>
+            <p><strong>Scene summary:</strong> desk notification → staff pause on a document lure → check the real URL → out-of-band call → report in the mail client → end card with slogan.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="page" id="report" data-page-panel="report">
+      <div class="card">
+        <h2>Deliverables &amp; group info</h2>
+        <p>
+          <a class="btn gold" href="BAXU1133_Phishing_Awareness_Report.pdf">View project report PDF</a>
+        </p>
+        <p class="note">Google Drive: Upload PDF, MP3/WAV, and MP4 to Drive → Share → Anyone with the link → Viewer. Replace placeholder links above.</p>
+        <h3>Four-member group</h3>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>ID</th><th>Role</th><th>Deliverable</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Member A</td><td></td><td>Campaign lead</td><td>Copy, persona, radio script</td></tr>
+            <tr><td>Member B</td><td></td><td>Design</td><td>Poster, visual system</td></tr>
+            <tr><td>Member C</td><td></td><td>Motion / AV</td><td>Video and radio export</td></tr>
+            <tr><td>Member D</td><td></td><td>Web / QA</td><td>Google Sites, permissions, QA</td></tr>
+          </tbody>
+        </table>
+        <h3>AI usage disclosure</h3>
+        <p>AI tools were used to scaffold layout and tighten awareness copy. Humans recorded VO, designed the poster, edited video, and remain responsible for academic content. AI was not used to build credential pages, obfuscated lures, or live C2.</p>
+        <div class="callout">
+          <h3>Test playback &amp; permissions</h3>
+          <ol class="check">
+            <li>Every Drive file (poster JPEG, MP3/WAV, MP4, PDF) is <strong>Anyone with the link can view</strong>.</li>
+            <li>Open the Site in an incognito window or a second account — poster, audio, video, and PDF must load without a login prompt.</li>
+            <li>Audio plays 25–30s; video plays 30–60s; poster is high-resolution and not cropped into unreadability.</li>
+            <li>No undeffanged IOC, no password field, no OAuth replica on this Site.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>If It Looks Phishy, Don't Click It</strong> · Don't get reeled in — Always check before click</p>
+      <p>BAXU1133 Multimedia System · awareness only · local preview for Google Sites layout</p>
+    </div>
+  </footer>
+  <script>
+    const pages = document.querySelectorAll("[data-page-panel]");
+    const links = document.querySelectorAll("[data-page]");
+    const hero = document.getElementById("home-hero");
+    function show(id) {
+      pages.forEach(function (p) {
+        const on = p.getAttribute("data-page-panel") === id;
+        p.classList.toggle("active", on);
+      });
+      links.forEach(function (a) {
+        const on = a.getAttribute("data-page") === id;
+        if (on) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+      hero.style.display = id === "home" ? "" : "none";
+    }
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        show(a.getAttribute("data-page"));
+        window.scrollTo(0, 0);
+      });
+    });
+    const hash = (location.hash || "#home").slice(1);
+    if (["home", "threat", "media", "report"].indexOf(hash) !== -1) show(hash);
+    const btn = document.getElementById("toggle-transcript");
+    const panel = document.getElementById("radio-transcript");
+    btn.addEventListener("click", function () {
+      const open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Hide transcript" : "Show transcript";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "baxu1133-phishing-campaign",
+  "version": "1.0.0",
+  "description": "BAXU1133 Cybersecurity Awareness Campaign - Phishing awareness prototype",
+  "main": "site-embed/index.html",
+  "repository": "https://github.com/z41hk/baxu1133-phishing-campaign.git",
+  "author": "BAXU1133 Team",
+  "license": "MIT"
+}

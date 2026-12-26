@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3-Step Phishing Verification Checklist — BAXU1133</title>
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Design tokens (matches index.html palette exactly) ── */
+  :root {
+    --navy:   #0b1f3a;
+    --amber:  #e0a106;
+    --gold:   #f0c14b;
+    --paper:  #f4f1e8;
+    --ink:    #1c2330;
+    --muted:  #5c6b7a;
+    --line:   #d7dde5;
+    --card:   #ffffff;
+    --ok:     #1a7a4a;
+    --ok-bg:  #eaf7f0;
+    --warn:   #a0520a;
+    --warn-bg:#fff3e0;
+  }
+
+  /*
+   * Fixed outer dimensions — Google Sites iframe must not scroll.
+   * min-height declared here; JS recalculates on tick/reset.
+   */
+  html, body {
+    width: 100%;
+    min-height: 320px;
+    overflow: hidden;
+    background: var(--card);
+    font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .wrap { padding: 14px 16px 18px; }
+
+  /* ── Section header ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-head .bar {
+    width: 4px;
+    height: 28px;
+    background: var(--amber);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+  }
+  .section-head .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* ── Checklist items ── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .item:hover { border-color: var(--amber); }
+  .item.checked {
+    background: var(--ok-bg);
+    border-color: #6fcfa0;
+  }
+  .item.checked .step-num { background: var(--ok); }
+
+  /* step number badge */
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.15s;
+  }
+
+  /* checkbox (hidden native, custom visual) */
+  .item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .check-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    border: 2px solid var(--muted);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 13px;
+    color: transparent;
+  }
+  .item.checked .check-box {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .item-text { flex: 1; }
+  .item-text strong { color: var(--navy); display: block; font-size: 13.5px; }
+  .item-text span   { color: var(--muted); font-size: 12.5px; }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    margin: 14px 0 10px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .bar-track {
+    background: var(--line);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--amber), var(--gold));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* ── All-done message ── */
+  .done-msg {
+    display: none;
+    margin-top: 10px;
+    background: var(--ok-bg);
+    border: 1px solid #6fcfa0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .done-msg.show { display: block; }
+
+  /* ── Reset button ── */
+  .reset-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .reset-btn:hover { border-color: var(--amber); color: var(--ink); }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+
+  <div class="section-head">
+    <div class="bar"></div>
+    <div>
+      <h2>3-Step Phishing Verification</h2>
+      <div class="sub">Before you click, pay, or update a vendor record — tick all three</div>
+    </div>
+  </div>
+
+  <ul class="checklist" id="checklist" role="list">
+
+    <li class="item" id="item-1" role="listitem" tabindex="0" aria-label="Step 1 — Check the real URL">
+      <span class="step-num" aria-hidden="true">1</span>
+      <label style="display:contents;cursor:pointer;">
+        <input type="checkbox" id="cb1" />
+        <span class="check-box" aria-hidden="true">✓</span>
+        <div class="item-text">
+          <strong>Check the real URL</strong>
+          <span>Hover or long-press the link. Read the actual domain — not the display name or logo.</span>
+        </div>
+      </label>
+    </li>
+
+    <li class="item" id="item-2" role="listitem" tabindex="0" aria-label="Step 2 — Confirm out-of-band">
+      <span class="step-num" aria-hidden="true">2</span>
+      <label style="display:contents;cursor:pointer;">
+        <input type="checkbox" id="cb2" />
+        <span class="check-box" aria-hidden="true">✓</span>
+        <div class="item-text">
+          <strong>Confirm out-of-band</strong>
+          <span>Call or message a number from the vendor record or last paid invoice — never from the email.</span>
+        </div>
+      </label>
+    </li>
+
+    <li class="item" id="item-3" role="listitem" tabindex="0" aria-label="Step 3 — Report via the mail client">
+      <span class="step-num" aria-hidden="true">3</span>
+      <label style="display:contents;cursor:pointer;">
+        <input type="checkbox" id="cb3" />
+        <span class="check-box" aria-hidden="true">✓</span>
+        <div class="item-text">
+          <strong>Report via the mail client</strong>
+          <span>Use "Report phishing" or "Report message". Do not forward the email widely.</span>
+        </div>
+      </label>
+    </li>
+
+  </ul>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="prog-label">0 of 3 steps verified</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" id="bar-fill"></div>
+    </div>
+  </div>
+
+  <div class="done-msg" id="done-msg">
+    ✅ All three steps verified — safe to proceed or report.
+  </div>
+
+  <button class="reset-btn" id="reset-btn" type="button">Reset checklist</button>
+
+  <p class="disclaimer">
+    This form does not collect or transmit any data. It is a local interactive checklist for awareness training.
+  </p>
+
+</div>
+<script>
+(function () {
+  var cbs    = [document.getElementById("cb1"), document.getElementById("cb2"), document.getElementById("cb3")];
+  var items  = [document.getElementById("item-1"), document.getElementById("item-2"), document.getElementById("item-3")];
+  var fill   = document.getElementById("bar-fill");
+  var label  = document.getElementById("prog-label");
+  var pct    = document.getElementById("prog-pct");
+  var done   = document.getElementById("done-msg");
+  var reset  = document.getElementById("reset-btn");
+  var root   = document.getElementById("root");
+
+  function update() {
+    var count = cbs.filter(function (cb) { return cb.checked; }).length;
+    var p = Math.round((count / 3) * 100);
+    fill.style.width  = p + "%";
+    label.textContent = count + " of 3 steps verified";
+    pct.textContent   = p + "%";
+    items.forEach(function (el, i) {
+      el.classList.toggle("checked", cbs[i].checked);
+    });
+    done.classList.toggle("show", count === 3);
+    notifyResize();
+  }
+
+  function notifyResize() {
+    try {
+      var h = root.scrollHeight + 20;
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "resize", height: h }, "*");
+      }
+    } catch (e) {}
+  }
+
+  cbs.forEach(function (cb) {
+    cb.addEventListener("change", update);
+  });
+
+  /* Allow clicking / tapping the whole li row */
+  items.forEach(function (el, i) {
+    el.addEventListener("click", function (e) {
+      /* only toggle if the click was not already on the input itself */
+      if (e.target !== cbs[i]) {
+        cbs[i].checked = !cbs[i].checked;
+        update();
+      }
+    });
+    /* keyboard: Space or Enter toggles */
+    el.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        cbs[i].checked = !cbs[i].checked;
+        update();
+      }
+    });
+  });
+
+  reset.addEventListener("click", function () {
+    cbs.forEach(function (cb) { cb.checked = false; });
+    update();
+  });
+
+  /* Initial sizing */
+  window.addEventListener("load", function () { notifyResize(); });
+})();
+</script>
+</body>
+</html>

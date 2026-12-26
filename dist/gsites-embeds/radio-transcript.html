@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Radio Transcript — BAXU1133</title>
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Design tokens (matches index.html palette) ── */
+  :root {
+    --navy:  #0b1f3a;
+    --amber: #e0a106;
+    --gold:  #f0c14b;
+    --paper: #f4f1e8;
+    --ink:   #1c2330;
+    --muted: #5c6b7a;
+    --line:  #d7dde5;
+    --card:  #ffffff;
+  }
+
+  /*
+   * Fixed height so Google Sites iframe never shows a scrollbar.
+   * The outer html/body must NOT overflow — Sites sandboxes the iframe
+   * and a double scrollbar appears if any element causes overflow-y.
+   */
+  html, body {
+    width: 100%;
+    /* Height is set explicitly; JS will resize to content if needed */
+    min-height: 260px;
+    overflow: hidden;
+    background: var(--card);
+    font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .wrap {
+    padding: 14px 16px 16px;
+  }
+
+  /* ── Toggle button ── */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .toggle-btn:hover, .toggle-btn:focus-visible {
+    background: #152b4e;
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+  .toggle-btn .arrow {
+    display: inline-block;
+    font-size: 11px;
+    transition: transform 0.2s;
+  }
+  .toggle-btn[aria-expanded="true"] .arrow {
+    transform: rotate(180deg);
+  }
+
+  /* ── Label strip above button ── */
+  .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--amber);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  /* ── Transcript panel ── */
+  .panel {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.28s ease, opacity 0.2s ease;
+    opacity: 0;
+  }
+  .panel.open {
+    max-height: 320px;   /* large enough for content */
+    opacity: 1;
+  }
+
+  .transcript {
+    margin-top: 10px;
+    background: var(--paper);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .transcript .tag {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+
+  .transcript p {
+    margin: 0 0 6px;
+  }
+  .transcript p:last-child { margin-bottom: 0; }
+
+  .ident {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <p class="label">📻 Radio Ad · 25–30 s · Transcript</p>
+  <button
+    class="toggle-btn"
+    id="btn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="panel"
+  >
+    Show transcript <span class="arrow" aria-hidden="true">▼</span>
+  </button>
+  <div class="panel" id="panel" role="region" aria-label="Radio transcript">
+    <div class="transcript">
+      <span class="tag">VO — spoken</span>
+      <p>If a vendor RFP, invoice, or HTML attachment asks you to sign in or pay — <strong>pause.</strong></p>
+      <p>Check the real web address. Call a number you already have. Then tap <strong>Report</strong> in your mail app.</p>
+      <p>Procurement, Finance, Admin: <strong>if it looks phishy, don't click it.</strong></p>
+      <p class="ident">BAXU1133 Multimedia System</p>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var btn   = document.getElementById("btn");
+    var panel = document.getElementById("panel");
+
+    btn.addEventListener("click", function () {
+      var open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.querySelector(".arrow").textContent = open ? "▲" : "▼";
+      /* Notify parent frame of new height so Sites can adjust iframe */
+      try {
+        var h = document.getElementById("root").scrollHeight + 32;
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: "resize", height: h }, "*");
+        }
+      } catch (e) {}
+    });
+
+    /*
+     * On first load, tell Google Sites the collapsed height
+     * so the iframe doesn't add dead whitespace.
+     */
+    window.addEventListener("load", function () {
+      try {
+        var h = document.getElementById("root").scrollHeight + 10;
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: "resize", height: h }, "*");
+        }
+      } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

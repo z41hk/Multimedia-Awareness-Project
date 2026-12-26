@@ -1,0 +1,53 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Build caches and temp
+.cache/
+*.log
+*.tmp
+*.orig
+*.bak
+
+# Credentials and secrets — NEVER commit these
+.env
+.env.*
+*.secret
+*.token
+credentials.json
+*.key
+*.pem
+id_rsa*
+.credentials/
+
+# Vercel local dev
+.vercel/
+
+# Large binary media — add to Drive instead, not Git
+media/*.mp4
+media/*.mp3
+media/*.wav
+media/*.jpeg
+media/*.jpg
+media/*.png
+assets/*.jpeg
+assets/*.jpg
+assets/*.png
+site-embed/poster.jpeg
+
+# Python build artefacts
+__pycache__/
+*.pyc
+*.pyo
+dist/*.pdf
