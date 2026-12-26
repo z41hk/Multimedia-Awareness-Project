@@ -1,4 +1,4 @@
-# OS and editor
+﻿# OS and editor
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -34,20 +34,11 @@ id_rsa*
 # Vercel local dev
 .vercel/
 
-# Large binary media — add to Drive instead, not Git
-media/*.mp4
-media/*.mp3
-media/*.wav
-media/*.jpeg
-media/*.jpg
-media/*.png
-assets/*.jpeg
-assets/*.jpg
-assets/*.png
-site-embed/poster.jpeg
-
-# Python build artefacts
-__pycache__/
-*.pyc
-*.pyo
+# Build artifacts
 dist/*.pdf
+
+# Keep media assets in site-embed (prototype poster needed)
+# Skip only large video/audio files in root media
+!media/*.jpeg
+!media/*.jpg
+!media/*.png
