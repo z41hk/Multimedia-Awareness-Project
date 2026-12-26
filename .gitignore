@@ -42,3 +42,5 @@ dist/*.pdf
 !media/*.jpeg
 !media/*.jpg
 !media/*.png
+!media/*.mp3
+!media/*.wav
